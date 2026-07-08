@@ -5,7 +5,10 @@ services:
     plan: free
     region: oregon
     branch: main
-    buildCommand: npm install && npm run build
+    # --include=dev is required: Render sets NODE_ENV=production during the
+    # build step, which makes plain `npm install` skip devDependencies (vite,
+    # typescript, @types/*) — but the build step needs them to run tsc/vite build.
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /healthz
     autoDeploy: true
