@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: shopsphere
+    runtime: node
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Set this to your Neon connection string in the Render dashboard
+      # (Settings -> Environment). Not stored in this file or in git.
+      - key: DATABASE_URL
+        sync: false
+      # Render generates a random value for this on first deploy.
+      - key: BETTER_AUTH_SECRET
+        generateValue: true
+      # Intentionally not set here — server/auth.ts falls back to Render's
+      # auto-provided RENDER_EXTERNAL_URL. Only add BETTER_AUTH_URL (and
+      # BETTER_AUTH_TRUSTED_ORIGINS) manually if you later attach a custom
+      # domain and want auth to use that instead of the *.onrender.com URL.
